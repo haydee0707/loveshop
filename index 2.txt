@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LOVE SHOP STORE</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#f8f9fc;
+color:#333;
+}
+
+header{
+background:#0d1b4c;
+color:white;
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#ff8eb5;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-weight:500;
+}
+
+nav a:hover{
+color:#ff8eb5;
+}
+
+.cart{
+background:#ff8eb5;
+padding:8px 15px;
+border-radius:30px;
+font-weight:bold;
+}
+
+.hero{
+height:600px;
+background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),
+url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600');
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+padding:20px;
+}
+
+.hero h1{
+font-size:60px;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:20px;
+margin-bottom:25px;
+}
+
+.btn{
+display:inline-block;
+background:#ff8eb5;
+color:white;
+padding:15px 30px;
+border-radius:50px;
+text-decoration:none;
+font-weight:bold;
+}
+
+.search-box{
+padding:40px 8%;
+text-align:center;
+background:white;
+}
+
+.search-box input{
+width:80%;
+max-width:700px;
+padding:15px;
+border:2px solid #ddd;
+border-radius:50px;
+font-size:16px;
+}
+
+.section-title{
+text-align:center;
+margin:50px 0 30px;
+font-size:35px;
+color:#0d1b4c;
+}
+
+.categories{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:0 8%;
+}
+
+.category{
+background:white;
+padding:30px;
+text-align:center;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+padding:20px 8% 70px;
+}
+
+.product{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+transition:.3s;
+}
+
+.product:hover{
+transform:translateY(-5px);
+}
+
+.product img{
+width:100%;
+height:280px;
+object-fit:cover;
+}
+
+.product-info{
+padding:20px;
+}
+
+.product-info h3{
+margin-bottom:10px;
+}
+
+.price{
+color:#ff4081;
+font-size:24px;
+font-weight:bold;
+margin:10px 0;
+}
+
+.add-btn{
+width:100%;
+padding:12px;
+border:none;
+background:#0d1b4c;
+color:white;
+cursor:pointer;
+border-radius:8px;
+font-size:15px;
+}
+
+.about{
+background:white;
+padding:70px 8%;
+text-align:center;
+}
+
+.about p{
+max-width:900px;
+margin:auto;
+line-height:1.8;
+}
+
+.contact{
+padding:70px 8%;
+text-align:center;
+}
+
+.contact input,
+.contact textarea{
+width:100%;
+max-width:700px;
+padding:15px;
+margin:10px 0;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+.contact button{
+padding:15px 30px;
+border:none;
+background:#ff8eb5;
+color:white;
+cursor:pointer;
+border-radius:30px;
+}
+
+footer{
+background:#0d1b4c;
+color:white;
+text-align:center;
+padding:25px;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:40px;
+}
+
+nav{
+display:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">LOVE SHOP STORE</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#products">Products</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="cart">
+🛒 Cart: <span id="cartCount">0</span>
+</div>
+
+</header>
+
+<section class="hero">
+
+<div>
+
+<h1>Fashion • Beauty • Essentials</h1>
+
+<p>Discover amazing products at affordable prices.</p>
+
+<a href="#products" class="btn">SHOP NOW</a>
+
+</div>
+
+</section>
+
+<section class="search-box">
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search products..."
+onkeyup="searchProducts()"
+>
+
+</section>
+
+<h2 class="section-title">Categories</h2>
+
+<section class="categories">
+
+<div class="category">👕 Clothing</div>
+<div class="category">🩲 Underwear</div>
+<div class="category">🏠 Home Essentials</div>
+<div class="category">💄 Beauty Products</div>
+
+</section>
+
+<h2 class="section-title" id="products">Featured Products</h2>
+
+<section class="products" id="productList">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800">
+<div class="product-info">
+<h3>Premium T-Shirt</h3>
+<div class="price">₱299</div>
+<button class="add-btn" onclick="addToCart()">Add To Cart</button>
+</div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800">
+<div class="product-info">
+<h3>Fashion Polo</h3>
+<div class="price">₱399</div>
+<button class="add-btn" onclick="addToCart()">Add To Cart</button>
+</div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800">
+<div class="product-info">
+<h3>Beauty Essential</h3>
+<div class="price">₱199</div>
+<button class="add-btn" onclick="addToCart()">Add To Cart</button>
+</div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800">
+<div class="product-info">
+<h3>Home Product</h3>
+<div class="price">₱499</div>
+<button class="add-btn" onclick="addToCart()">Add To Cart</button>
+</div>
+</div>
+
+</section>
+
+<section class="about" id="about">
+
+<h2 class="section-title">About LOVE SHOP STORE</h2>
+
+<p>
+LOVE SHOP STORE offers quality fashion, beauty products,
+home essentials, and everyday necessities at affordable prices.
+Our mission is to provide customers with stylish and practical
+products while delivering excellent service.
+</p>
+
+</section>
+
+<section class="contact" id="contact">
+
+<h2 class="section-title">Contact Us</h2>
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Your Email">
+
+<textarea rows="5" placeholder="Your Message"></textarea>
+
+<br>
+
+<button>Send Message</button>
+
+</section>
+
+<footer>
+
+© 2026 LOVE SHOP STORE | All Rights Reserved
+
+</footer>
+
+<script>
+
+let cart = 0;
+
+function addToCart(){
+
+cart++;
+
+document.getElementById("cartCount").innerText = cart;
+
+alert("Product added to cart!");
+
+}
+
+function searchProducts(){
+
+let input =
+document.getElementById("searchInput")
+.value.toLowerCase();
+
+let products =
+document.querySelectorAll(".product");
+
+products.forEach(product=>{
+
+let text =
+product.innerText.toLowerCase();
+
+if(text.includes(input)){
+
+product.style.display="block";
+
+}else{
+
+product.style.display="none";
+
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
+LOVE-SHOP-STORE/
+│
+├── index.html
+├── css/
+│   └── style.css
+│
+├── js/
+│   └── script.js
+│
+├── images/
+│   ├── logo.png
+│   ├── banner.jpg
+│   ├── product1.jpg
+│   ├── product2.jpg
+│   └── product3.jpg
+│
+├── products.html
+├── cart.html
+├── checkout.html
+└── contact.html
+<a href="https://m.me/heidi alentijo" target="_blank">
+  Chat with us on Messenger
+</a>
+LOVE-SHOP-STORE/
+│
+├── index.html        (Homepage)
+├── products.html     (All Products)
+├── cart.html         (Shopping Cart)
+├── checkout.html     (Checkout)
+├── contact.html      (Contact)
+│
+├── css/
+│   └── style.css
+│
+├── js/
+│   └── app.js
+│
+└── images/
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addToCart(name, price) {
+    cart.push({
+        name: name,
+        price: price
+    });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    updateCartCount();
+
+    alert(name + " added to cart!");
+}
+
+function updateCartCount() {
+    let count = document.getElementById("cartCount");
+
+    if(count){
+        count.innerText = cart.length;
+    }
+}
+
+updateCartCount();
+<div class="product">
+
+<img src="images/product1.jpg">
+
+<h3>Premium T-Shirt</h3>
+
+<p>₱299</p>
+
+<button onclick="addToCart('Premium T-Shirt',299)">
+Add To Cart
+</button>
+
+</div>
+<h1>Shopping Cart</h1>
+
+<div id="cartItems"></div>
+
+<h2 id="total"></h2>
+
+<a href="checkout.html">
+<button>Proceed to Checkout</button>
+</a>
+
+<script>
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+let output = "";
+let total = 0;
+
+cart.forEach(item => {
+
+output += `
+<p>${item.name} - ₱${item.price}</p>
+`;
+
+total += item.price;
+
+});
+
+document.getElementById("cartItems").innerHTML = output;
+
+document.getElementById("total").innerText =
+"Total: ₱" + total;
+
+</script>
+<h1>Checkout</h1>
+
+<form>
+
+<input
+type="text"
+placeholder="Full Name"
+required>
+
+<input
+type="text"
+placeholder="Address"
+required>
+
+<input
+type="tel"
+placeholder="Phone Number"
+required>
+
+<select>
+
+<option>GCash</option>
+<option>Maya</option>
+<option>Cash on Delivery</option>
+
+</select>
+
+<button type="submit">
+Place Order
+</button>
+
+</form>
+body{
+font-family:Segoe UI;
+background:#f8f9fc;
+padding:20px;
+}
+
+.product{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+button{
+background:#0d1b4c;
+color:white;
+border:none;
+padding:12px 20px;
+cursor:pointer;
+border-radius:8px;
+}
